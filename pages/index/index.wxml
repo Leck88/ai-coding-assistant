@@ -1,0 +1,92 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 头部 Banner -->
+  <view class="hero-card">
+    <view class="hero-icon">🤖</view>
+    <view class="hero-title">AI 编程助手</view>
+    <view class="hero-sub">代码生成 · 代码解析 · 编程问答</view>
+    <view class="mini-max-badge">🔥 集成 MiniMax AI</view>
+    
+    <!-- 当前配置信息 -->
+    <view class="current-config" wx:if="{{hasApiKey}}">
+      <view class="config-item">
+        <text class="config-label">当前模型</text>
+        <text class="config-value">{{currentModel}}</text>
+      </view>
+      <view class="config-item">
+        <text class="config-label">当前平台</text>
+        <text class="config-value">{{currentPlatform}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用统计 -->
+  <view class="stats-card" wx:if="{{hasApiKey}}">
+    <view class="stat-item">
+      <view class="stat-num">{{stats.totalChats}}</view>
+      <view class="stat-label">对话次数</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.totalCodes}}</view>
+      <view class="stat-label">生成代码</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.totalViews}}</view>
+      <view class="stat-label">代码解读</view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="section-title" style="margin-top:24rpx">选择功能</view>
+  <view class="feature-grid">
+    <view class="feature-card" bindtap="goCodegen">
+      <view class="feature-icon bg-blue">⚡</view>
+      <view class="feature-name">代码生成</view>
+      <view class="feature-desc">描述需求，自动生成代码</view>
+      <view class="feature-arrow">→</view>
+    </view>
+
+    <view class="feature-card" bindtap="goCodeview" data-mode="explain">
+      <view class="feature-icon bg-green">🔍</view>
+      <view class="feature-name">代码解释</view>
+      <view class="feature-desc">粘贴代码，AI 帮你讲解</view>
+      <view class="feature-arrow">→</view>
+    </view>
+
+    <view class="feature-card" bindtap="goCodeview" data-mode="review">
+      <view class="feature-icon bg-orange">🛡️</view>
+      <view class="feature-name">代码审查</view>
+      <view class="feature-desc">发现潜在问题与优化点</view>
+      <view class="feature-arrow">→</view>
+    </view>
+
+    <view class="feature-card" bindtap="goChat">
+      <view class="feature-icon bg-purple">💬</view>
+      <view class="feature-name">编程问答</view>
+      <view class="feature-desc">多轮对话，解决技术难题</view>
+      <view class="feature-arrow">→</view>
+    </view>
+  </view>
+
+  <!-- 语言快捷入口 -->
+  <view class="section-title" style="margin-top:24rpx">常用语言直达</view>
+  <scroll-view scroll-x class="lang-scroll">
+    <view class="lang-list">
+      <view class="lang-chip" wx:for="{{langs}}" wx:key="*this" bindtap="goCodegenWithLang" data-lang="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 使用提示 -->
+  <view class="tip-card {{hasApiKey ? 'tip-success' : ''}}">
+    <view class="tip-icon">{{hasApiKey ? '✅' : '💡'}}</view>
+    <view class="tip-content">
+      <view class="tip-title">{{hasApiKey ? '已配置完成' : '首次使用'}}</view>
+      <view class="tip-text">{{hasApiKey ? '配置已就绪，开始使用 AI 编程助手吧！' : '请在「设置」页填写您的 API Key 后开始使用'}}</view>
+      <view class="tip-btn" bindtap="goSettings">{{hasApiKey ? '修改配置 →' : '去设置 →'}}</view>
+    </view>
+  </view>
+</view>

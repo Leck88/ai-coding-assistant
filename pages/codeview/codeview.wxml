@@ -1,0 +1,77 @@
+<!-- pages/codeview/codeview.wxml -->
+<view class="container">
+  <!-- 模式切换 -->
+  <view class="mode-tabs">
+    <view
+      class="mode-tab {{mode === 'explain' ? 'mode-tab-active' : ''}}"
+      bindtap="switchMode"
+      data-mode="explain"
+    >🔍 代码解释</view>
+    <view
+      class="mode-tab {{mode === 'review' ? 'mode-tab-active' : ''}}"
+      bindtap="switchMode"
+      data-mode="review"
+    >🛡️ 代码审查</view>
+  </view>
+
+  <!-- 代码输入 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="section-title" style="margin-bottom:0">粘贴你的代码</view>
+      <view class="paste-hint" bindtap="pasteCode">📋 粘贴</view>
+    </view>
+    <textarea
+      class="textarea-box code-textarea"
+      placeholder="在此粘贴需要{{mode === 'explain' ? '解释' : '审查'}}的代码..."
+      value="{{code}}"
+      bindinput="onCodeInput"
+      maxlength="5000"
+      auto-height
+    />
+    <view class="input-footer">
+      <view class="char-count">{{code.length}}/5000</view>
+      <view class="clear-code" bindtap="clearCode" wx:if="{{code}}">清空</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <button
+    class="btn-primary"
+    bindtap="analyze"
+    disabled="{{loading || !code}}"
+  >
+    <block wx:if="{{loading}}">
+      <view class="loading-dots">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+      <text style="margin-left:12rpx">分析中...</text>
+    </block>
+    <text wx:else>{{mode === 'explain' ? '🔍 解释代码' : '🛡️ 审查代码'}}</text>
+  </button>
+
+  <!-- 分析结果 -->
+  <view class="card result-card" wx:if="{{result}}">
+    <view class="result-header">
+      <view class="section-title" style="margin-bottom:0">
+        {{mode === 'explain' ? '📖 解释结果' : '📋 审查报告'}}
+      </view>
+      <view class="copy-btn" bindtap="copyResult">复制</view>
+    </view>
+    <view class="result-text">
+      <text selectable user-select="all">{{result}}</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <view class="empty-icon">{{mode === 'explain' ? '🔍' : '🛡️'}}</view>
+    <view class="empty-text">{{mode === 'explain' ? '粘贴代码，AI 帮你逐步讲解' : '粘贴代码，AI 发现潜在问题'}}</view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-box" wx:if="{{error}}">
+    <text>❌ {{error}}</text>
+  </view>
+</view>

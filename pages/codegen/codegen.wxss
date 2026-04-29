@@ -1,0 +1,94 @@
+/* pages/codegen/codegen.wxss */
+.input-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8rpx;
+}
+.char-count {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+/* 语言选择 */
+.lang-scroll { white-space: nowrap; }
+.lang-row {
+  display: flex;
+  gap: 14rpx;
+  padding: 4rpx 0;
+}
+.lang-item {
+  display: inline-flex;
+  padding: 12rpx 26rpx;
+  background: #f1f5f9;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #475569;
+  flex-shrink: 0;
+  border: 2rpx solid transparent;
+}
+.lang-item-active {
+  background: #dbeafe;
+  color: #2563EB;
+  border-color: #93c5fd;
+  font-weight: 500;
+}
+
+/* 结果区域 */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.copy-btn {
+  font-size: 24rpx;
+  color: #2563EB;
+  background: #eff6ff;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+.result-content {
+  background: #1e293b;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 24rpx;
+  color: #e2e8f0;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.7;
+  word-break: break-all;
+  white-space: pre-wrap;
+  max-height: 800rpx;
+  overflow-y: auto;
+}
+
+/* 操作栏 */
+.action-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  margin-bottom: 32rpx;
+}
+.btn-action {
+  flex: 1;
+  background: #fff;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #475569;
+  padding: 16rpx 0;
+  text-align: center;
+}
+.btn-action:active {
+  background: #f8fafc;
+}
+
+/* 错误 */
+.error-box {
+  background: #fef2f2;
+  border: 2rpx solid #fca5a5;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 26rpx;
+  color: #dc2626;
+  margin-top: 16rpx;
+}

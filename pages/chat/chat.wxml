@@ -1,0 +1,118 @@
+<!-- pages/chat/chat.wxml -->
+<view class="chat-page">
+  <!-- 顶部信息栏 -->
+  <view class="top-bar">
+    <view class="top-bar-info">
+      <text class="model-tag">{{currentModel}}</text>
+    </view>
+    <view class="top-bar-actions">
+      <view class="top-action-btn" bindtap="quickAskCode" wx:if="{{messages.length === 0}}">⚡ 快捷</view>
+      <view class="top-action-btn" bindtap="shareChat" wx:if="{{messages.length > 0}}">📤 分享</view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="msg-list"
+    scroll-y
+    scroll-into-view="{{scrollTo}}"
+    scroll-with-animation
+    enable-back-to-top
+  >
+    <!-- 欢迎提示 -->
+    <view class="welcome-tip" wx:if="{{messages.length === 0}}">
+      <view class="welcome-icon">💬</view>
+      <view class="welcome-title">编程问答</view>
+      <view class="welcome-desc">你可以问我任何编程问题</view>
+      <view class="suggestion-list">
+        <view class="suggestion-item" wx:for="{{suggestions}}" wx:key="*this" bindtap="useSuggestion" data-text="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息气泡 -->
+    <view class="msg-item" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+
+      <!-- 用户消息 -->
+      <view class="msg-row msg-row-user" wx:if="{{item.role === 'user'}}">
+        <view class="msg-meta msg-meta-user">
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <view class="bubble bubble-user">
+          <text selectable>{{item.content}}</text>
+        </view>
+        <view class="avatar avatar-user">我</view>
+      </view>
+
+      <!-- AI 消息（支持代码块分段渲染） -->
+      <view class="msg-row msg-row-ai" wx:if="{{item.role === 'assistant'}}">
+        <view class="avatar avatar-ai">🤖</view>
+        <view class="msg-body">
+          <!-- 遍历 segments -->
+          <block wx:for="{{item.segments}}" wx:for-item="seg" wx:key="index">
+            <!-- 文字段落 -->
+            <view class="bubble bubble-ai" wx:if="{{seg.type === 'text'}}">
+              <text selectable>{{seg.content}}</text>
+            </view>
+            <!-- 代码块 -->
+            <view class="code-block" wx:if="{{seg.type === 'code'}}">
+              <view class="code-header">
+                <text class="code-lang">{{seg.lang || 'code'}}</text>
+                <view class="code-copy-btn" bindtap="copyCode" data-code="{{seg.content}}">复制</view>
+              </view>
+              <scroll-view scroll-x class="code-scroll">
+                <text class="code-content" selectable>{{seg.content}}</text>
+              </scroll-view>
+            </view>
+          </block>
+          <!-- 操作按钮 -->
+          <view class="msg-actions" wx:if="{{item.role === 'assistant' && !item.content.includes('出错了')}}">
+            <view class="copy-msg" bindtap="copyMsg" data-content="{{item.content}}">复制全部</view>
+          </view>
+          <text class="msg-time msg-time-ai">{{item.time}}</text>
+        </view>
+      </view>
+
+      <!-- 加载气泡 -->
+      <view class="msg-row msg-row-ai" wx:if="{{item.role === 'loading'}}">
+        <view class="avatar avatar-ai">🤖</view>
+        <view class="bubble bubble-ai">
+          <view class="loading-dots">
+            <view class="loading-dot"></view>
+            <view class="loading-dot"></view>
+            <view class="loading-dot"></view>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <view id="msg-bottom" style="height:40rpx"></view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <view class="input-wrap">
+      <textarea
+        class="chat-input"
+        placeholder="问我任何编程问题..."
+        value="{{inputText}}"
+        bindinput="onInput"
+        maxlength="2000"
+        auto-height
+        confirm-type="send"
+        bindconfirm="send"
+      />
+    </view>
+    <view class="send-actions">
+      <view class="export-btn" bindtap="exportChat" wx:if="{{messages.length > 0}}" title="导出对话">📋</view>
+      <view class="clear-chat" bindtap="clearChat" wx:if="{{messages.length > 0}}">🗑️</view>
+      <button
+        class="send-btn {{inputText ? 'send-btn-active' : ''}}"
+        bindtap="send"
+        disabled="{{loading || !inputText}}"
+      >↑</button>
+    </view>
+  </view>
+</view>

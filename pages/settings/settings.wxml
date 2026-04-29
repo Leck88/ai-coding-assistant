@@ -1,0 +1,116 @@
+<!-- pages/settings/settings.wxml -->
+<view class="container">
+  <!-- 头部 -->
+  <view class="settings-hero">
+    <view class="hero-text">
+      <view class="hero-title">API 设置</view>
+      <view class="hero-sub">配置你的 AI 接口信息</view>
+    </view>
+    <view class="status-badge {{hasKey ? 'status-ok' : 'status-empty'}}">
+      {{hasKey ? '✅ 已配置' : '⚠️ 未配置'}}
+    </view>
+  </view>
+
+  <!-- API Key 配置 -->
+  <view class="card">
+    <view class="field-label">API Key <text class="required">*</text></view>
+    <view class="key-input-row">
+      <input
+        class="field-input"
+        placeholder="sk-..."
+        value="{{apiKey}}"
+        bindinput="onApiKeyInput"
+        password="{{!showKey}}"
+        confirm-type="done"
+      />
+      <view class="eye-btn" bindtap="toggleKey">{{showKey ? '🙈' : '👁️'}}</view>
+    </view>
+    <view class="field-hint">在 OpenAI 或兼容平台获取</view>
+  </view>
+
+  <!-- API Base URL -->
+  <view class="card">
+    <view class="field-label">API Base URL</view>
+    <input
+      class="field-input"
+      placeholder="https://api.openai.com/v1"
+      value="{{apiBase}}"
+      bindinput="onApiBaseInput"
+      confirm-type="done"
+    />
+    <view class="field-hint">默认 OpenAI 官方接口，支持自定义代理或兼容服务</view>
+  </view>
+
+  <!-- 模型选择 -->
+  <view class="card">
+    <view class="field-label">模型</view>
+    <!-- 模型下拉选择器 -->
+    <view class="model-picker" bindtap="toggleModelPicker">
+      <view class="model-picker-value">{{selectedModel || '请选择模型'}}</view>
+      <view class="model-picker-arrow {{showModelPicker ? 'arrow-up' : ''}}">▼</view>
+    </view>
+    
+    <!-- 下拉列表 -->
+    <view class="model-dropdown {{showModelPicker ? 'show' : ''}}">
+      <view class="model-dropdown-list">
+        <view 
+          class="model-dropdown-item {{selectedModel === item.id ? 'active' : ''}}" 
+          wx:for="{{models}}" 
+          wx:key="id"
+          bindtap="selectModel"
+          data-id="{{item.id}}"
+        >
+          <view class="model-dropdown-name">{{item.name}}</view>
+          <view class="model-dropdown-desc">{{item.desc}}</view>
+        </view>
+        <!-- 自定义模型选项 -->
+        <view class="model-dropdown-item custom-item">
+          <view class="custom-input-row">
+            <input
+              class="custom-model-input"
+              placeholder="输入自定义模型，如 MiniMax-M2.5"
+              value="{{customModel}}"
+              bindinput="onCustomModelInput"
+              confirm-type="done"
+            />
+            <view class="custom-use-btn" bindtap="useCustomModel">使用</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button class="btn-primary" bindtap="save">保存设置</button>
+
+  <!-- 测试连接 -->
+  <button class="btn-test" bindtap="testConnection" disabled="{{testing}}">
+    <block wx:if="{{testing}}">
+      <view class="loading-dots" style="justify-content:center">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+    </block>
+    <text wx:else>🔗 测试连接</text>
+  </button>
+
+  <!-- 平台推荐 -->
+  <view class="card recommend-card">
+    <view class="section-title" style="font-size:26rpx">💡 推荐平台（点击快速配置）</view>
+    <view class="platform-list">
+      <view 
+        class="platform-item {{selectedModel === item.model ? 'platform-item-active' : ''}}" 
+        wx:for="{{platforms}}" 
+        wx:key="name"
+        bindtap="selectPlatform"
+        data-index="{{index}}"
+      >
+        <view class="platform-name">{{item.name}}</view>
+        <view class="platform-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:40rpx"></view>
+</view>

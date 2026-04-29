@@ -1,0 +1,192 @@
+/* pages/settings/settings.wxss */
+/* 头部 */
+.settings-hero {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.hero-title { font-size: 34rpx; font-weight: 700; color: #1e293b; margin-bottom: 6rpx; }
+.hero-sub { font-size: 24rpx; color: #94a3b8; }
+.status-badge {
+  padding: 10rpx 22rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+.status-ok    { background: #dcfce7; color: #15803d; }
+.status-empty { background: #fef9c3; color: #92400e; }
+
+/* 表单字段 */
+.field-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 14rpx;
+}
+.required { color: #ef4444; }
+
+.key-input-row {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.eye-btn {
+  padding: 0 20rpx;
+  font-size: 34rpx;
+  flex-shrink: 0;
+}
+
+.field-input {
+  flex: 1;
+  font-size: 27rpx;
+  color: #1e293b;
+  padding: 20rpx 20rpx;
+  background: #f8fafc;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.key-input-row .field-input {
+  border: none;
+  background: transparent;
+}
+.field-hint {
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-top: 8rpx;
+}
+
+/* 模型选择器 */
+.model-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  padding: 24rpx 24rpx;
+}
+.model-picker-value {
+  font-size: 28rpx;
+  color: #1e293b;
+  font-weight: 500;
+}
+.model-picker-arrow {
+  font-size: 22rpx;
+  color: #94a3b8;
+  transition: transform 0.2s;
+}
+.arrow-up {
+  transform: rotate(180deg);
+}
+
+/* 下拉列表 */
+.model-dropdown {
+  display: none;
+  margin-top: 12rpx;
+  background: #fff;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 12rpx;
+  max-height: 500rpx;
+  overflow: hidden;
+}
+.model-dropdown.show {
+  display: block;
+}
+.model-dropdown-list {
+  max-height: 450rpx;
+  overflow-y: auto;
+}
+.model-dropdown-item {
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+.model-dropdown-item:last-child {
+  border-bottom: none;
+}
+.model-dropdown-item.active {
+  background: #eff6ff;
+}
+.model-dropdown-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 4rpx;
+}
+.model-dropdown-desc {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+/* 自定义模型输入 */
+.custom-item {
+  background: #fafafa;
+  padding: 16rpx 20rpx;
+}
+.custom-input-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.custom-model-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1e293b;
+  background: #fff;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 8rpx;
+  padding: 14rpx 16rpx;
+}
+.custom-use-btn {
+  padding: 14rpx 28rpx;
+  background: #2563EB;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* 测试按钮 */
+.btn-test {
+  background: #fff;
+  border: 2rpx solid #2563EB;
+  color: #2563EB;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  width: 100%;
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+/* 平台推荐 */
+.recommend-card { margin-top: 24rpx; }
+.platform-list { display: flex; flex-direction: column; gap: 14rpx; }
+.platform-item {
+  padding: 16rpx 20rpx;
+  background: #f8fafc;
+  border-radius: 10rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+.platform-item-active {
+  border-color: #2563EB;
+  background: #eff6ff;
+}
+.platform-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 4rpx;
+}
+.platform-desc { font-size: 22rpx; color: #94a3b8; }

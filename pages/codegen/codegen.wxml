@@ -1,0 +1,76 @@
+<!-- pages/codegen/codegen.wxml -->
+<view class="container">
+  <!-- 需求输入 -->
+  <view class="card">
+    <view class="section-title">📝 描述你的需求</view>
+    <textarea
+      class="textarea-box"
+      placeholder="例如：写一个快速排序函数，要求支持升序和降序..."
+      value="{{desc}}"
+      bindinput="onDescInput"
+      maxlength="1000"
+      auto-height
+    />
+    <view class="input-footer">
+      <view class="char-count">{{desc.length}}/1000</view>
+    </view>
+  </view>
+
+  <!-- 语言选择 -->
+  <view class="card">
+    <view class="section-title">💻 目标语言</view>
+    <scroll-view scroll-x class="lang-scroll">
+      <view class="lang-row">
+        <view
+          class="lang-item {{selectedLang === item ? 'lang-item-active' : ''}}"
+          wx:for="{{langs}}"
+          wx:key="*this"
+          bindtap="selectLang"
+          data-lang="{{item}}"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button
+    class="btn-primary"
+    bindtap="generate"
+    disabled="{{loading || !desc}}"
+  >
+    <block wx:if="{{loading}}">
+      <view class="loading-dots">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+      <text style="margin-left:12rpx">生成中...</text>
+    </block>
+    <text wx:else>⚡ 生成代码</text>
+  </button>
+
+  <!-- 生成结果 -->
+  <block wx:if="{{result}}">
+    <view class="card" style="margin-top:24rpx">
+      <view class="result-header">
+        <view class="section-title" style="margin-bottom:0">✅ 生成结果</view>
+        <view class="copy-btn" bindtap="copyResult">复制全部</view>
+      </view>
+      <view class="result-content">
+        <text selectable user-select="all">{{result}}</text>
+      </view>
+    </view>
+
+    <!-- 操作栏 -->
+    <view class="action-bar">
+      <button class="btn-action" bindtap="regenerate">🔄 重新生成</button>
+      <button class="btn-action" bindtap="goReview">🛡️ 审查代码</button>
+      <button class="btn-action" bindtap="clear">🗑️ 清空</button>
+    </view>
+  </block>
+
+  <!-- 错误提示 -->
+  <view class="error-box" wx:if="{{error}}">
+    <text>❌ {{error}}</text>
+  </view>
+</view>
