@@ -18,7 +18,7 @@
 ### 1. 用微信开发者工具打开
 
 打开[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)，
-导入本目录（`D:\miniprogram-ai-coder`）。
+导入本目录（`ai-coding-assistant`）。
 
 > AppID 可先用测试号，或填入自己的 AppID。
 
@@ -43,7 +43,7 @@
 ## 项目结构
 
 ```
-miniprogram-ai-coder/
+ai-coding-assistant/
 ├── app.js              # 全局初始化
 ├── app.json            # 路由 & tabBar
 ├── app.wxss            # 全局样式
